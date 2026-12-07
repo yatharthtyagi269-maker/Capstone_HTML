@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone</title>
+    <style>
+        /* Colors, font and spacing */
+:root {
+  --dark: #12303a;
+  --blue: #1f7a8c;
+  --orange: #f4a340;
+  --light: #eef4f4;
+  --font: "Poppins", Arial, sans-serif;
+  --space: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: #222;
+}
+
+img { max-width: 100%; display: block; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Skip link (accessibility) */
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--orange); padding: 0.5rem; }
+
+/* Header (Flexbox) */
+header {
+  background: var(--dark);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space) 2rem;
+}
+.logo { margin: 0; }
+nav ul { display: flex; gap: 1.5rem; }
+nav a { color: white; text-decoration: none; transition: all 0.25s ease; }
+nav a:hover { color: var(--orange); }
+
+/* Hero banner */
+.hero {
+  background: linear-gradient(rgba(18, 48, 58, 0.6), rgba(18, 48, 58, 0.6)), url("images/hero.svg") center / cover;
+  color: white;
+  text-align: center;
+  padding: 6rem 2rem;
+  animation: fadeIn 1.2s ease;
+}
+.hero h1 { font-size: 2.5rem; margin: 0 0 var(--space); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--dark);
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 2rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.button:hover { background: var(--blue); color: white; }
+
+/* Sections */
+section { padding: 3rem 2rem; }
+section h2 { text-align: center; color: var(--dark); margin-top: 0; }
+.light { background: var(--light); }
+
+/* Card grid (CSS Grid) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: white;
+  padding: var(--space);
+  border-radius: 0.75rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+.card img { border-radius: 0.5rem; margin-bottom: var(--space); }
+.card h3 { color: var(--blue); margin-top: 0; }
+.card li { padding: 0.2rem 0; }
+.price { font-size: 1.4rem; font-weight: 700; color: var(--dark); margin-bottom: 0; }
+
+/* Contact form */
+.contact-box {
+  display: flex;
+  gap: 2rem;
+  max-width: 55rem;
+  margin: 0 auto;
+}
+.contact-box aside { flex: 1; }
+.contact-box form { flex: 2; display: flex; flex-direction: column; }
+label { font-weight: 600; margin-top: 0.75rem; }
+input, select, textarea {
+  padding: 0.6rem;
+  border: 2px solid #aaa;
+  border-radius: 0.4rem;
+  font-family: var(--font);
+  font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: none; }
+form .button { margin-top: var(--space); align-self: flex-start; }
+
+/* Footer (Flexbox) */
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+.links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: var(--space); }
+footer a { color: white; transition: all 0.25s ease; }
+footer a:hover { color: var(--orange); }
+.social { display: flex; justify-content: center; gap: 1rem; margin-bottom: var(--space); }
+
+/* Tablet: 768px and below */
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: 0.5rem; }
+  .grid, .grid.three { grid-template-columns: 1fr; }
+  .contact-box { flex-direction: column; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Mobile: 480px and below */
+@media (max-width: 480px) {
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .hero { padding: 4rem 1rem; }
+  section { padding: 2rem 1rem; }
+}
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Trails | Travel Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header and navigation -->
+  <header>
+    <h2 class="logo">Meridian Trails</h2>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero banner -->
+    <section class="hero">
+      <h1>Explore India with Meridian Trails</h1>
+      <p>Small group tours with local guides and comfortable stays.</p>
+      <a class="button" href="#packages">View Packages</a>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations">
+      <h2>Popular Destinations</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://plus.unsplash.com/premium_photo-1697729944636-0b630fe30ad6?q=80&w=1174&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Snowy mountains in Ladakh">
+          <h3>Ladakh</h3>
+          <p>Mountains, monasteries and clear blue lakes.</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1593693401060-9fc28cf9e368?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Palm trees and backwaters in Kerala">
+          <h3>Kerala</h3>
+          <p>Houseboats, tea gardens and green backwaters.</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Fort and desert dunes in Rajasthan">
+          <h3>Rajasthan</h3>
+          <p>Royal forts, palaces and desert safaris.</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1586359716568-3e1907e4cf9f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Island and blue sea in the Andaman Islands">
+          <h3>Andaman</h3>
+          <p>Quiet beaches, snorkelling and island trips.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tour packages -->
+    <section id="packages" class="light">
+      <h2>Tour Packages</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>Ladakh Adventure</h3>
+          <ul>
+            <li>Leh and Nubra Valley</li>
+            <li>Pangong Lake visit</li>
+            <li>Hotel stay included</li>
+          </ul>
+          <p class="price">Rs. 48,500</p>
+          <p>9 days / 8 nights</p>
+        </article>
+        <article class="card">
+          <h3>Kerala Backwaters</h3>
+          <ul>
+            <li>Houseboat stay</li>
+            <li>Munnar tea gardens</li>
+            <li>Breakfast included</li>
+          </ul>
+          <p class="price">Rs. 36,000</p>
+          <p>7 days / 6 nights</p>
+        </article>
+        <article class="card">
+          <h3>Royal Rajasthan</h3>
+          <ul>
+            <li>Jaipur, Jodhpur, Jaisalmer</li>
+            <li>Desert camp night</li>
+            <li>Heritage hotel stay</li>
+          </ul>
+          <p class="price">Rs. 42,000</p>
+          <p>8 days / 7 nights</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <h2>Traveller Reviews</h2>
+      <div class="grid three">
+        <article class="card">
+          <p>"Great guide and well planned trip. We loved the houseboat."</p>
+          <p><strong>Ananya</strong></p>
+        </article>
+        <article class="card">
+          <p>"Ladakh was amazing. Everything was on time."</p>
+          <p><strong>Karan</strong></p>
+        </article>
+        <article class="card">
+          <p>"The desert camp was the best part of our holiday."</p>
+          <p><strong>Meera</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="light">
+      <h2>Send an Inquiry</h2>
+      <div class="contact-box">
+        <aside>
+          <h3>Contact Us</h3>
+          <p>Email: hello@meridiantrails.example</p>
+          <p>Phone: +91 12345 67890</p>
+        </aside>
+        <form action="#" method="post">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+
+          <label for="package">Package</label>
+          <select id="package">
+            <option>Ladakh Adventure</option>
+            <option>Kerala Backwaters</option>
+            <option>Royal Rajasthan</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message" required></textarea>
+
+          <button type="submit" class="button">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <ul class="links">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="social">
+      <a href="#" aria-label="Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="white"/></svg>
+      </a>
+    </div>
+    <p>&copy; 2026 Meridian Trails. Student project.</p>
+  </footer>
+</body>
+</html>
+</body>
+</html>
